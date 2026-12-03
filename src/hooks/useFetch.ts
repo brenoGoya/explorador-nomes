@@ -12,6 +12,7 @@ export function useFetch<T>(url: string | null) {
     dados: null,
     erro: null,
   });
+  const [tentativa, setTentativa] = useState(0);
 
   useEffect(() => {
     if (!url) return;
@@ -30,7 +31,12 @@ export function useFetch<T>(url: string | null) {
       });
 
     return () => controle.abort();
-  }, [url]);
+  }, [url, tentativa]);
+
+  function tentarDeNovo() {
+    setResposta({ url: null, dados: null, erro: null });
+    setTentativa((t) => t + 1);
+  }
 
   const atual = resposta.url === url;
 
@@ -38,5 +44,6 @@ export function useFetch<T>(url: string | null) {
     dados: atual ? resposta.dados : null,
     erro: atual ? resposta.erro : null,
     carregando: !!url && !atual,
+    tentarDeNovo,
   };
 }
