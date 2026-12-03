@@ -1,32 +1,54 @@
-# React + TypeScript + Vite
+# Explorador de Nomes do Brasil
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicação que mostra como a popularidade de nomes mudou ao longo das décadas,
+com dados do Censo 2010 da API de Nomes do IBGE.
+Atividade 3 da disciplina Tecnologias para Interfaces de Aplicações Web (IFTM).
 
-Currently, two official plugins are available:
+## Tema visual
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Minimalista em preto e branco: fundo branco, textos e botões em tons de zinco
+(`zinc`) e nenhuma cor de destaque na interface. As únicas cores aparecem nas
+barras da comparação, para diferenciar os nomes: preto, azul (`sky-500`) e
+laranja (`orange-500`).
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS v4
+- API de Nomes do IBGE
 
-## Expanding the Oxlint configuration
+## Como executar
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+    npm install
+    npm run dev
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## Funcionalidades
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- Busca por nome com formulário controlado
+- Gráfico de barras por década feito com `div` e Tailwind, com altura proporcional
+- Comparação de até 3 nomes, com uma cor por nome
+- Ranking dos nomes mais frequentes por década e sexo
+- Favoritos salvos no navegador e removíveis
+- Estados de carregando (skeleton), erro com "tentar de novo" e lista vazia
+
+## Hooks
+
+- **useFetch<T>**: busca dados de uma URL e devolve `dados`, `erro`, `carregando`
+  e `tentarDeNovo`. Cancela a requisição anterior com `AbortController` quando a URL muda.
+- **useLocalStorage<T>**: funciona como o `useState`, mas salva o valor no
+  `localStorage` para ele continuar disponível depois de recarregar a página.
+
+## Componentes
+
+- **FormBusca**: formulário controlado que envia o nome digitado ao App.
+- **GraficoDecadas**: desenha as barras por década de cada nome comparado.
+- **RankingDecada**: selects de década e sexo que mudam a URL da busca do ranking.
+- **ListaFavoritos**: lista os favoritos, com opções de comparar e remover.
+- **Carregando**: bloco animado exibido enquanto os dados chegam.
+- **Erro**: mensagem de erro com o botão "Tentar de novo".
+
+## Autor
+
+Breno Goya — Análise e Desenvolvimento de Sistemas
