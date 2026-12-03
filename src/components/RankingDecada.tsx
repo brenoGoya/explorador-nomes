@@ -13,7 +13,8 @@ export function RankingDecada() {
   const [decada, setDecada] = useState(1990);
   const [sexo, setSexo] = useState<Sexo>("todos");
 
-  const url = `${API}?decada=${decada}${sexo === "todos" ? "" : `&sexo=${sexo}`}`;
+  const filtroSexo = sexo === "todos" ? "" : `&sexo=${sexo}`;
+  const url = `${API}?decada=${decada}${filtroSexo}`;
   const ranking = useFetch<Ranking[]>(url);
   const itens = ranking.dados?.[0]?.res ?? [];
 
