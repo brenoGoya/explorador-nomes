@@ -2,6 +2,8 @@ import { useState } from "react";
 import { FormBusca } from "./components/FormBusca";
 import { useFetch } from "./hooks/useFetch";
 import type { NomeFrequencia } from "./types";
+import { Carregando } from "./components/Carregando";
+import { Erro } from "./components/Erro";
 
 const API = "https://servicodados.ibge.gov.br/api/v2/censos/nomes";
 
@@ -14,7 +16,10 @@ export default function App() {
     <main className="mx-auto max-w-3xl space-y-6 p-6 text-zinc-900">
       <h1 className="text-3xl font-bold">Explorador de Nomes</h1>
       <FormBusca onBuscar={setNome} />
-      <pre className="text-xs">{JSON.stringify(busca, null, 2)}</pre>
+      {busca.carregando && <Carregando />}
+      {busca.erro && (
+        <Erro mensagem={busca.erro} onTentarDeNovo={busca.tentarDeNovo} />
+      )}
     </main>
   );
 }
