@@ -18,6 +18,6 @@ export type NomeFrequencia = {
 
 export type Ranking = {
   sexo: string | null;
-  localicade: string;
+  localidade: string;
   res: ItemRanking[];
 };
